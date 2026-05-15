@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier un équipement</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body { background: #f8f9fa; }
+        .navbar { background: linear-gradient(135deg, #1a237e, #283593); }
+        .card { border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .btn-save { background: linear-gradient(135deg, #1a237e, #283593); color: white; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark px-4 py-3 mb-4">
+        <span class="navbar-brand fw-bold fs-4">
+            <i class="bi bi-pc-display"></i> Gestion du Parc Informatique
+        </span>
+    </nav>
+
+    <div class="container">
+        <div class="card p-4" style="max-width: 600px; margin: auto;">
+            <h5 class="mb-4 fw-bold">✏️ Modifier l'équipement</h5>
+            <form action="/modifier/{{ eq[0] }}" method="POST">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Nom</label>
+                    <input type="text" name="nom" class="form-control" value="{{ eq[1] }}" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Type</label>
+                    <select name="type" class="form-select">
+                        <option {% if eq[2]=='PC' %}selected{% endif %}>PC</option>
+                        <option {% if eq[2]=='Imprimante' %}selected{% endif %}>Imprimante</option>
+                        <option {% if eq[2]=='Serveur' %}selected{% endif %}>Serveur</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">État</label>
+                    <select name="etat" class="form-select">
+                        <option {% if eq[3]=='Bon état' %}selected{% endif %}>Bon état</option>
+                        <option {% if eq[3]=='En panne' %}selected{% endif %}>En panne</option>
+                        <option {% if eq[3]=='En maintenance' %}selected{% endif %}>En maintenance</option>
+                    </select>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-save px-4">
+                        <i class="bi bi-check-circle"></i> Enregistrer
+                    </button>
+                    <a href="/" class="btn btn-outline-secondary px-4">
+                        <i class="bi bi-x-circle"></i> Annuler
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
